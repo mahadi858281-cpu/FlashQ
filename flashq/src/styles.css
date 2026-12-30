@@ -1,0 +1,67 @@
+:root { --blue: #1457e6; --navy: #0b1b3f; --bg: #f0f4fc; --card: #fff; --text: #14213d; --muted: #5d6b89; --line: #dbe3f3 }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 Inter, system-ui, sans-serif }
+a { color: inherit; text-decoration: none }
+h1, h2, h3, p { margin: 0 }
+input, textarea, select { font: inherit; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; width: 100%; min-width: 0; background: #fff; color: inherit }
+select { width: auto }
+textarea { min-height: 64px; resize: vertical }
+label { display: grid; gap: 4px; font-weight: 600 }
+button, .button { font: inherit; font-weight: 600; padding: 8px 14px; border: 0; border-radius: 10px; background: #e6edfb; color: var(--navy); cursor: pointer; white-space: nowrap }
+button:disabled { opacity: .6 }
+.primary { background: var(--blue); color: #fff }
+.link { background: none; color: var(--blue); padding: 2px 6px }
+:focus-visible { outline: 3px solid #7aa5ff; outline-offset: 1px }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px }
+.stack { display: flex; flex-direction: column; gap: 12px; min-width: 0 }
+.row { display: flex; align-items: center; gap: 8px; min-width: 0 }
+.wrap { flex-wrap: wrap }
+.center { justify-content: center }
+.end { margin-left: auto }
+.muted { color: var(--muted) }
+.small { font-size: 12px }
+.error { color: #b3261e }
+.body { white-space: pre-wrap; overflow-wrap: anywhere }
+.media { max-width: 100%; max-height: 520px; border-radius: 12px; display: block; margin: auto }
+.logo { font-size: 28px; font-weight: 900; font-style: italic; letter-spacing: -1px; color: var(--blue) }
+.logo span { background: var(--blue); color: #fff; border-radius: 8px; padding: 0 7px; margin-left: 2px }
+.avatar { position: relative; flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--navy); color: #fff; font-weight: 700 }
+.avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover }
+.avatar.online::after { content: ""; position: absolute; right: 0; bottom: 0; width: 11px; height: 11px; border-radius: 50%; background: #1fbf63; border: 2px solid #fff }
+header { position: sticky; top: 0; z-index: 2; display: flex; gap: 12px; align-items: center; padding: 10px 16px; background: #fff; border-bottom: 1px solid var(--line) }
+header form { flex: 1; max-width: 420px; min-width: 0 }
+.layout { display: grid; grid-template-columns: 220px minmax(0, 640px) 260px; gap: 20px; justify-content: center; padding: 20px 16px; align-items: start }
+.side { display: flex; flex-direction: column; gap: 4px; position: sticky; top: 80px }
+.side a { display: flex; gap: 12px; padding: 10px 12px; border-radius: 10px; font-weight: 600 }
+.side a:hover { background: #e6edfb }
+nav em { background: #e0245e; color: #fff; font-style: normal; font-size: 11px; border-radius: 9px; padding: 0 6px; margin-left: 2px }
+.bottom, .chat-link { display: none }
+.actions { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; border-top: 1px solid var(--line); padding-top: 8px }
+.actions .on { color: var(--blue) }
+.shared { border: 1px solid var(--line); border-radius: 12px; padding: 12px }
+.comment { display: flex; flex-direction: column; gap: 4px }
+.comment .comment { margin-left: 28px }
+.bubble { background: #edf2fc; border-radius: 14px; padding: 8px 12px; overflow-wrap: anywhere; max-width: 85% }
+.chat { display: flex; flex-direction: column; gap: 8px; height: 55vh; overflow-y: auto }
+.chat .bubble { align-self: flex-start }
+.chat .bubble.mine { align-self: flex-end; background: var(--blue); color: #fff }
+.profile { text-align: center }
+.profile .cover { height: 160px; border-radius: 12px; background: linear-gradient(120deg, var(--navy), var(--blue)) center / cover }
+.profile > .avatar { width: 96px; height: 96px; font-size: 36px; margin: -48px auto 8px; border: 4px solid #fff }
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px }
+.gallery img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px }
+.notice.unread { background: #e6edfb; border-radius: 10px; padding: 6px }
+.landing { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 380px); gap: 48px; align-content: center; justify-content: center; align-items: center; padding: 24px }
+.landing h1 { font-size: 44px; line-height: 1.1; margin: 24px 0 8px; color: var(--navy) }
+#root > .card { margin: 24px }
+@media (max-width: 1020px) { .layout { grid-template-columns: 200px minmax(0, 640px) } .layout aside { display: none } }
+@media (max-width: 760px) {
+  .layout { grid-template-columns: minmax(0, 1fr); padding: 12px 12px 90px }
+  .side { display: none }
+  .chat-link { display: inline }
+  .bottom { display: flex; justify-content: space-around; position: fixed; inset: auto 0 0; background: #fff; border-top: 1px solid var(--line); padding: 6px 0 calc(6px + env(safe-area-inset-bottom)); z-index: 2 }
+  .bottom a { display: flex; flex-direction: column; align-items: center; font-size: 11px }
+  .landing { grid-template-columns: minmax(0, 1fr); gap: 24px }
+  .landing h1 { font-size: 32px }
+  header .logo { font-size: 22px }
+}
