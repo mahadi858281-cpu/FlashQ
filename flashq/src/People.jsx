@@ -95,6 +95,7 @@ export function Profile({ me, userId, online, onMeChanged }) {
     await act(async () => {
       const patch = {}
       for (const k of ['name', 'bio', 'location', 'education', 'work']) patch[k] = form[k].value.trim()
+      patch.gender = form.gender.value || null
       for (const k of ['avatar', 'cover']) {
         const file = form[k].files[0]
         if (file) patch[k + '_url'] = publicUrl(await upload('media', me.id, file))
@@ -112,7 +113,7 @@ export function Profile({ me, userId, online, onMeChanged }) {
       <Avatar user={user} online={online.has(user.id)} />
       <h2>{user.name}</h2>
       {user.bio && <p>{user.bio}</p>}
-      <p className="muted">{[user.work, user.education, user.location].filter(Boolean).join(' · ')}</p>
+      <p className="muted">{[user.gender, user.work, user.education, user.location].filter(Boolean).join(' · ')}</p>
       <div className="row wrap center">
         {own ? <button onClick={() => setEditing(!editing)}>{editing ? 'Cancel' : 'Edit profile'}</button>
           : <FriendButton me={me} userId={userId} rows={mine} reload={reload} />}
@@ -121,6 +122,9 @@ export function Profile({ me, userId, online, onMeChanged }) {
     {editing && <form className="card stack" onSubmit={save}>
       <label>Name<input name="name" defaultValue={user.name} required maxLength={80} /></label>
       <label>Bio<textarea name="bio" defaultValue={user.bio || ''} maxLength={300} /></label>
+      <label>Gender<select name="gender" defaultValue={user.gender || ''}>
+        <option value="">Not specified</option><option>Male</option><option>Female</option>
+      </select></label>
       <label>Location<input name="location" defaultValue={user.location || ''} /></label>
       <label>Education<input name="education" defaultValue={user.education || ''} /></label>
       <label>Work<input name="work" defaultValue={user.work || ''} /></label>
