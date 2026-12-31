@@ -65,3 +65,10 @@ nav em { background: #e0245e; color: #fff; font-style: normal; font-size: 11px; 
   .landing h1 { font-size: 32px }
   header .logo { font-size: 22px }
 }
+.call { position: fixed; inset: 0; z-index: 10; background: #0b1b3f; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px; text-align: center }
+.call .far { width: 100%; max-width: 640px; min-height: 0; flex: 1; object-fit: contain; background: #000; border-radius: 12px }
+.call .near { width: 110px; border-radius: 10px; position: absolute; right: 12px; top: 12px }
+.call .hidden { width: 1px; height: 1px; opacity: 0 }
+.call button { padding: 14px 26px; color: #fff }
+.call .answer { background: #14864a }
+.call .hangup { background: #c62828 }

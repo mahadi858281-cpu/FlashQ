@@ -6,6 +6,7 @@ import Feed from './Posts.jsx'
 import { Friends, Search, Profile, friendData, friendsOf } from './People.jsx'
 import { Messages, Notifications } from './Inbox.jsx'
 import Admin from './Admin.jsx'
+import Calls from './Calls.jsx'
 import './styles.css'
 
 const useRoute = () => {
@@ -67,6 +68,7 @@ function Shell({ uid }) {
     <span>{icon}{label === 'Alerts' && unread > 0 && <em>{unread}</em>}</span>{label}</a>)
 
   return <>
+    <Calls uid={uid} />
     <header>
       <Logo />
       <form onSubmit={search} role="search"><input name="q" type="search" placeholder="Search FlashQ" aria-label="Search" /></form>

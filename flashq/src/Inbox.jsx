@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { supabase, run, upload, useLoad, act, ago, Avatar, Person, Status } from './lib.jsx'
+import { startCall } from './Calls.jsx'
 import { friendData, friendsOf } from './People.jsx'
 
 function ChatImage({ path }) {
@@ -52,7 +53,11 @@ function Chat({ me, other }) {
 
   return (
     <section className="card stack">
-      <a href="#/messages">← All chats</a>
+      <div className="row">
+        <a href="#/messages">← All chats</a>
+        <button className="end" onClick={() => startCall(other, false)}>📞 Audio</button>
+        <button onClick={() => startCall(other, true)}>📹 Video</button>
+      </div>
       <div className="chat">
         {!messages && <Status loading={!error} error={error} />}
         {messages?.length === 0 && <p className="muted">Say hello 👋</p>}
