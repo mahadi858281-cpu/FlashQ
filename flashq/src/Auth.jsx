@@ -65,6 +65,7 @@ export default function Auth({ recovering, onRecovered }) {
           <button type="button" onClick={go('signup')}>Create new account</button>
         </>}
         {(view === 'signup' || view === 'forgot') && <button type="button" className="link" onClick={go('login')}>Back to log in</button>}
+        <a className="muted small" href="/privacy.html">Privacy policy</a>
       </form>
     </div>
   )

@@ -5,6 +5,7 @@ import Auth from './Auth.jsx'
 import Feed from './Posts.jsx'
 import { Friends, Search, Profile, friendData, friendsOf } from './People.jsx'
 import { Messages, Notifications } from './Inbox.jsx'
+import Admin from './Admin.jsx'
 import './styles.css'
 
 const useRoute = () => {
@@ -24,6 +25,8 @@ function Shell({ uid }) {
   const [unread, setUnread] = useState(0)
   const me = useLoad(() => run(supabase.from('profiles').select('*').eq('id', uid).single()), [uid])
   const friends = useLoad(async () => friendsOf(await friendData(uid), uid), [uid, page])
+
+  const role = useLoad(async () => ({ admin: await run(supabase.rpc('is_admin')), banned: await run(supabase.rpc('is_banned')) }), [uid])
 
   useEffect(() => {
     const count = () => supabase.from('notifications').select('id', { count: 'exact', head: true })
@@ -53,6 +56,7 @@ function Shell({ uid }) {
     u: <Profile key={arg} me={user} userId={arg} online={online} onMeChanged={me.reload} />,
     messages: <Messages me={user} other={arg} online={online} />,
     notifications: <Notifications onSeen={() => setUnread(0)} />,
+    admin: <Admin />,
     search: <Search me={user} term={decodeURIComponent(arg || '')} />,
   }
   const nav = [
@@ -71,7 +75,12 @@ function Shell({ uid }) {
     </header>
     <div className="layout">
       <nav className="side">{links}</nav>
-      <main>{views[page] || views['']}</main>
+      <main className="stack">
+        {role.data?.banned && <p className="card error">Your account is suspended. You can't post, comment or send messages.</p>}
+        {role.data?.admin && page !== 'admin' && <a className="button" href="#/admin">🛡️ Admin panel</a>}
+        {views[page] || views['']}
+        <a className="muted small" href="/privacy.html">Privacy policy</a>
+      </main>
       <aside className="card stack">
         <h3>Online friends</h3>
         {friends.data?.filter(f => online.has(f.id)).map(f => <Person key={f.id} user={f} online />)}

@@ -102,6 +102,14 @@ function Post({ post, me, reload, onDeleted, onShared }) {
       : supabase.from('reactions').upsert({ post_id: post.id, user_id: me.id, type }))
     reload()
   })
+  const report = () => {
+    const reason = prompt('Why are you reporting this post?')?.trim()
+    if (reason) act(async () => {
+      const { error } = await supabase.from('reports').insert({ post_id: post.id, reason: reason.slice(0, 500) })
+      if (error && error.code !== '23505') throw error
+      alert(error ? 'You already reported this post.' : 'Thanks. An admin will review it.')
+    })
+  }
   const share = () => confirm('Share this post to your profile?') && act(async () => {
     await run(supabase.from('posts').insert({ shared_from: original.id }))
     onShared()
@@ -124,6 +132,7 @@ function Post({ post, me, reload, onDeleted, onShared }) {
         <Avatar user={post.author} />
         <div><a href={'#/u/' + post.author.id}><b>{post.author.name}</b></a>
           <div className="muted small">{ago(post.created_at)} · {post.visibility === 'public' ? 'Everyone' : 'Friends'}</div></div>
+        {!own && <button className="link end" onClick={report}>Report</button>}
         {own && <span className="row end">
           <button className="link" onClick={() => setEditing(!editing)}>{editing ? 'Cancel' : 'Edit'}</button>
           <button className="link" onClick={remove}>Delete</button>
